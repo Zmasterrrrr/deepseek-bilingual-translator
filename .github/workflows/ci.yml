@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit and static checks (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Shared-module unit tests
+        run: node tests/shared.test.mjs
+      - name: Manifest and package validation
+        run: node scripts/validate-manifest.mjs
+      - name: Syntax checks
+        run: |
+          for file in shared.js background.js content.js popup/popup.js options/options.js tests/e2e.mjs scripts/validate-manifest.mjs; do
+            node --check "$file"
+          done
+  package:
+    name: Build extension zip
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build release archive
+        run: python scripts/build_release.py
+      - name: Upload extension archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepseek-bilingual-translator-extension
+          path: |
+            dist/deepseek-bilingual-translator-v1.2.0.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
