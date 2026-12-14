@@ -1,0 +1,1 @@
+48acfe0453001a6306acb1a1eae326d10dde142d492c55341de526834512cd42  deepseek-bilingual-translator-v1.2.0.zip
