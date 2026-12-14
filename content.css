@@ -1,0 +1,36 @@
+/* Fallback styles for in-page translations. Critical properties are also set inline by content.js. */
+span.dsbt-translation[data-dsbt-ignore="translation"] {
+  display: block !important;
+  margin: .38em 0 0 !important;
+  padding: 0 0 0 .72em !important;
+  border-left: 2px solid rgba(77, 107, 254, .82) !important;
+  font-family: inherit !important;
+  font-size: .94em !important;
+  font-weight: 400 !important;
+  line-height: 1.62 !important;
+  color: inherit !important;
+  opacity: .86 !important;
+  text-indent: 0 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  text-decoration: none !important;
+  text-align: inherit !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  position: relative !important;
+  float: none !important;
+  clear: both !important;
+}
+
+/* Compact UI translations: navigation, buttons, labels, sidebars and footers. */
+span.dsbt-translation[data-dsbt-ignore="translation"][data-dsbt-compact="1"] {
+  margin-top: 1px !important;
+  padding-left: 5px !important;
+  border-left-width: 1.5px !important;
+  font-size: .86em !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  opacity: .84 !important;
+}

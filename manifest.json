@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek 双语译",
+  "short_name": "双语译",
+  "version": "1.2.0",
+  "description": "接入 DeepSeek V4.1 Flash 的 Edge 网页双语翻译插件：整页双语对照、划词翻译与快捷翻译。",
+  "minimum_chrome_version": "110",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApyEDSEcEV0qMrE10ZwyZWsLGX9jkhQcZUAlZFYRSuybd/lbAqYB0lNdnZg+2scuYTLVYEUiuWxpVVaOgIOvl9mEBkicXKwHIcNPGqdMIm179r/Ymoauduv6GqovhbeJKLJSnx+q8AFl/Gaanxud80g2Uaui2Ntihssa6omU+I45yRiV+T8A/Z30D3/q73mBrNlnI6mG6KgPcslQg4ruSA+W6E6ywI9efjeszR/P7rkGkvpph3Ke+CYibbhBYktgwZaP6hio/qcBaryBHhYwlhW8LVZjLvr62ZRgUkJK2WycGkSgRsyUHTrgA4FsioerXlll6wmUCXWBqc/82zS4ENQIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "DeepSeek 双语译",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "打开 DeepSeek 双语译面板"
+    },
+    "toggle-bilingual": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "翻译或还原当前网页"
+    },
+    "translate-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "翻译当前选中的文字"
+    }
+  }
+}

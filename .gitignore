@@ -1,0 +1,10 @@
+tests/.tmp*/
+tests/.github-*.png
+tests/.inspect-*
+tests/.recover-*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

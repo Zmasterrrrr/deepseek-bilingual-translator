@@ -1,0 +1,34 @@
+{
+  "name": "deepseek-bilingual-translator",
+  "version": "1.2.0",
+  "private": true,
+  "description": "DeepSeek V4.1 Flash 驱动的 Edge 双语网页翻译插件：整页双语、iframe/邮件正文、划词与公式保留。",
+  "license": "MIT",
+  "author": "Zmasterrrrr",
+  "homepage": "https://github.com/Zmasterrrrr/deepseek-bilingual-translator#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zmasterrrrr/deepseek-bilingual-translator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zmasterrrrr/deepseek-bilingual-translator/issues"
+  },
+  "keywords": [
+    "edge-extension",
+    "browser-extension",
+    "translation",
+    "bilingual",
+    "deepseek",
+    "manifest-v3"
+  ],
+  "scripts": {
+    "test": "node tests/shared.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "validate": "node scripts/validate-manifest.mjs",
+    "icons": "python scripts/make_icons.py",
+    "build": "python scripts/build_release.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
