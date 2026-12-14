@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: Quiz Part I Differential Calculus</title>
+<style>
+  :root { --canvas:#0c2e50; --blue:#0374b5; --line:#e2e6ee; --ink:#263449; --muted:#63718a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f6f7fa; color:var(--ink); font-family:Lato,"Segoe UI","Microsoft YaHei UI",Arial,sans-serif; }
+  button { font:inherit; color:inherit; }
+  a { color:var(--blue); text-decoration:none; }
+  #skip_navigation_link { position:absolute; left:-10000px; top:0; }
+  #header { position:fixed; left:0; top:0; bottom:0; width:88px; padding-top:12px; overflow-y:auto; background:var(--canvas); color:#e8f1fb; z-index:30; }
+  .ic-app-header__logomark-container { display:flex; justify-content:center; margin-bottom:12px; }
+  .ic-app-header__logomark { display:block; width:44px; height:44px; border-radius:50%; background:radial-gradient(circle at 32% 25%,#6892ba,#153d64 58%,#0a223b); box-shadow:inset 0 0 0 2px rgba(255,255,255,.25); }
+  .ic-app-header__menu-list { list-style:none; margin:0; padding:0; }
+  .ic-app-header__menu-list-item { display:block; padding:6px 0; }
+  .ic-app-header__menu-list-link { display:flex; width:100%; flex-direction:column; align-items:center; gap:4px; padding:4px 6px; border:0; background:transparent; color:#dbe8f7; cursor:pointer; text-align:center; }
+  .ic-app-header__menu-list-item--active .ic-app-header__menu-list-link { background:rgba(255,255,255,.12); }
+  .menu-item-icon-container { display:flex; align-items:center; justify-content:center; width:36px; height:30px; }
+  .menu-icon { display:inline-flex; width:25px; height:25px; align-items:center; justify-content:center; border-radius:8px; background:rgba(255,255,255,.14); color:#fff; font-weight:700; font-size:12px; }
+  .menu-item__text { font-size:10.5px; line-height:1.25; text-align:center; overflow-wrap:anywhere; }
+  #primaryNavToggle { margin-top:8px; padding:6px; border:0; background:transparent; color:#9bb7d5; font-size:9.5px; line-height:1.3; cursor:pointer; }
+  #breadcrumbs { position:fixed; left:88px; right:0; top:0; z-index:20; height:48px; display:flex; align-items:center; padding:0 22px; border-bottom:1px solid var(--line); background:#fff; }
+  #breadcrumbs ul { display:flex; align-items:center; gap:7px; list-style:none; margin:0; padding:0; font-size:13px; }
+  #breadcrumbs li + li::before { content:"›"; margin-right:7px; color:#95a1b4; }
+  #breadcrumbs li.home { display:none; }
+  #left-side { position:fixed; left:88px; top:48px; bottom:0; width:184px; padding:18px 10px; overflow-y:auto; background:#fff; border-right:1px solid var(--line); z-index:10; }
+  #section-tabs { list-style:none; margin:0; padding:0; }
+  #section-tabs li.section { margin:0; }
+  #section-tabs a { display:block; padding:8px 12px; color:#33455e; border-radius:5px; font-size:12.5px; line-height:1.45; }
+  #section-tabs a:hover { background:#eef4fa; }
+  #section-tabs a.active { color:#0b65a3; font-weight:700; border-left:3px solid var(--blue); border-radius:0; background:#f0f7fc; }
+  .context_external_tool_251 { color:#1b7a3d !important; }
+  #right-side { position:fixed; right:0; top:48px; bottom:0; width:254px; padding:24px 18px; overflow-y:auto; border-left:1px solid var(--line); background:#fff; font-size:13px; }
+  #right-side h3 { margin:0 0 14px; font-size:22px; font-weight:500; color:#2e3a4e; }
+  #question_list { list-style:none; margin:0 0 22px; padding:0 0 0 12px; border-left:1px solid #d9e0ea; }
+  #question_list li { padding:4px 8px; font-size:12.5px; line-height:1.5; }
+  #question_list li a { color:#3c5470; }
+  #question_list li a.current { color:#1c73b6; }
+  .icon-check { display:inline-block; width:8px; color:#58a46f; margin-right:3px; }
+  .time_header { font-size:13px; font-weight:600; }
+  .hide_time_link { display:inline-block; margin-left:4px; padding:1px 6px; border:1px solid #cfd8e4; border-radius:4px; font-size:10.5px; color:#4e6280; background:#fff; }
+  .attempt_due { margin-top:7px; color:#748198; font-size:11px; line-height:1.5; }
+  .time_running { margin-top:6px; font-size:11.5px; line-height:1.55; color:#5c6b83; }
+  #content-wrapper { margin-left:88px; padding-top:48px; }
+  #content { margin-left:184px; margin-right:254px; padding:27px 32px 80px; max-width:1040px; }
+  .quiz-header { padding-bottom:5px; border-bottom:1px solid #ccd5e1; color:#35455d; }
+  .quiz-header h1 { margin:0 0 17px; color:#283549; font-size:30px; line-height:1.22; font-weight:500; letter-spacing:-.015em; }
+  .quiz-header h2 { margin:15px 0 12px; color:#27374c; font-size:27px; line-height:1.25; font-weight:500; }
+  #quiz-instructions p { margin:8px 0 12px; color:#54657d; font-size:13.5px; line-height:1.65; }
+  .screenreader-only { position:absolute !important; width:1px !important; height:1px !important; margin:-1px !important; padding:0 !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; border:0 !important; }
+  #submit_quiz_form { margin-top:11px; }
+  .display_question { margin:0 0 25px; }
+  .display_question .header { display:flex; align-items:center; gap:16px; min-height:48px; padding:8px 16px; border:1px solid #d4dbe5; background:#f1f3f6; border-radius:2px 2px 0 0; }
+  .question_name { color:#263449; font-size:18px; font-weight:600; line-height:1.4; }
+  .points { margin-left:auto; color:#435875; font-size:13px; white-space:nowrap; }
+  .question_text { padding:19px 16px 18px; border:1px solid #d4dbe5; border-top:0; background:#fff; color:#2c3a50; font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:2.05; }
+  .MathJax_SVG { display:inline-block; margin:0 5px; vertical-align:middle; font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:18px; line-height:1.5; white-space:nowrap; }
+  .math-frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 3px; font-size:.78em; line-height:1.05; }
+  .math-frac > span:first-child { padding:0 3px 1px; border-bottom:1px solid currentColor; }
+  .question_inputs { margin:0; padding:9px 17px 13px; border:1px solid #d4dbe5; border-top:0; background:#fff; }
+  .answer_row { display:flex; align-items:flex-start; gap:8px; padding:5px 0; cursor:pointer; }
+  .answer_input { display:flex; align-items:center; height:23px; }
+  .answer_label { color:#2c3a50; font-size:17px; line-height:1.35; }
+  .flag_question { display:inline-block; margin-left:16px; padding:3px 0; }
+  .flag_icon { display:inline-block; width:12px; height:14px; border:1px solid #79a1c7; border-radius:1px; }
+  .form-action { margin-top:30px; padding:21px 0 3px; border-top:1px solid #d4dbe5; }
+  #submit_quiz_button { height:36px; padding:0 15px; border:0; border-radius:4px; background:#0b6dae; color:#fff; font-size:13px; cursor:pointer; }
+  .submit_quiz_button { display:none; }
+  @media (max-width:900px) { #right-side { display:none; } #content { margin-right:0; } }
+</style>
+</head>
+<body>
+<header id="header" class="ic-app-header no-print">
+  <a href="#content" id="skip_navigation_link">Skip To Content</a>
+  <div class="ic-app-header__main-navigation" role="region" aria-label="Global Navigation">
+    <div class="ic-app-header__logomark-container"><a href="#dashboard" class="ic-app-header__logomark" aria-label="Dashboard"><span class="screenreader-only">Dashboard</span></a></div>
+    <ul id="menu" class="ic-app-header__menu-list">
+      <li class="menu-item ic-app-header__menu-list-item"><button id="global_nav_profile_link" class="ic-app-header__menu-list-link" type="button"><div class="menu-item-icon-container" aria-hidden="true"><span class="menu-icon">Z</span></div><div class="menu-item__text">Account</div></button></li>
+      <li class="ic-app-header__menu-list-item ic-app-header__menu-list-item--active"><a id="global_nav_dashboard_link" href="#dashboard" class="ic-app-header__menu-list-link"><div class="menu-item-icon-container" aria-hidden="true"><span class="menu-icon">D</span></div><div class="menu-item__text">Dashboard</div></a></li>
+      <li class="menu-item ic-app-header__menu-list-item"><button id="global_nav_courses_link" type="button" class="ic-app-header__menu-list-link"><div class="menu-item-icon-container" aria-hidden="true"><span class="menu-icon">C</span></div><div class="menu-item__text">Courses</div></button></li>
+      <li class="menu-item ic-app-header__menu-list-item"><button id="global_nav_groups_link" type="button" class="ic-app-header__menu-list-link"><div class="menu-item-icon-container" aria-hidden="true"><span class="menu-icon">G</span></div><div class="menu-item__text">Groups</div></button></li>
+      <li class="ic-app-header__menu-list-item"><a id="global_nav_calendar_link" href="#calendar" class="ic-app-header__menu-list-link"><div class="menu-item-icon-container" aria-hidden="true"><span class="menu-icon">31</span></div><div class="menu-item__text">Calendar</div></a></li>
+      <li class="ic-app-header__menu-list-item"><a id="global_nav_inbox_link" href="#inbox" class="ic-app-header__menu-list-link"><div class="menu-item-icon-container" aria-hidden="true"><span class="menu-icon">I</span></div><div class="menu-item__text">Inbox</div></a></li>
+      <li class="menu-item ic-app-header__menu-list-item"><button id="global_nav_history_link" type="button" class="ic-app-header__menu-list-link"><div class="menu-item-icon-container" aria-hidden="true"><span class="menu-icon">H</span></div><div class="menu-item__text">History</div></button></li>
+      <li class="ic-app-header__menu-list-item"><a id="global_nav_help_link" href="#help" class="ic-app-header__menu-list-link"><div class="menu-item-icon-container" aria-hidden="true"><span class="menu-icon">?</span></div><div class="menu-item__text">Help</div></a></li>
+      <li><button id="primaryNavToggle" type="button">Minimize global navigation</button></li>
+    </ul>
+  </div>
+</header>
+
+<nav id="breadcrumbs" role="navigation" aria-label="breadcrumbs">
+  <ul>
+    <li class="home"><a href="#dashboard"><span class="screenreader-only">Dashboard</span></a></li>
+    <li><a href="#quizzes"><span>Quizzes</span></a></li>
+    <li><a href="#quiz"><span>Quiz Part I Differential Calculus</span></a></li>
+  </ul>
+</nav>
+
+<div id="left-side">
+  <div id="sticky-container">
+    <nav role="navigation" aria-label="Course Navigation">
+      <ul id="section-tabs">
+        <li class="section"><a href="#home" class="home">Home</a></li>
+        <li class="section"><a href="#announcements" class="announcements">Announcements</a></li>
+        <li class="section"><a href="#assignments" class="assignments">Assignments</a></li>
+        <li class="section"><a href="#discussions" class="discussions">Discussions</a></li>
+        <li class="section"><a href="#grades" class="grades">Grades</a></li>
+        <li class="section"><a href="#people" class="people">People</a></li>
+        <li class="section"><a href="#pages" class="pages">Pages</a></li>
+        <li class="section"><a href="#files" class="files">Files</a></li>
+        <li class="section"><a href="#syllabus" class="syllabus">Syllabus</a></li>
+        <li class="section"><a href="#quizzes" class="quizzes active" aria-current="page">Quizzes</a></li>
+        <li class="section"><a href="#reading" class="context_external_tool_251">电子教参知识库</a></li>
+        <li class="section"><a href="#stats" class="context_external_tool_7021">Viewing Statistics</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div id="content-wrapper">
+  <div id="content" role="main">
+    <div class="quiz-header">
+      <h1>Quiz Part I Differential Calculus</h1>
+      Started: Dec 14 at 11:19pm
+      <h2>Quiz Instructions</h2>
+      <div id="quiz-instructions" class="user_content"><p>This quiz covers limits and derivatives.</p></div>
+      <div class="screenreader-only" role="note">Note: this is a timed quiz. You may check the remaining time you have by pressing SHIFT, ALT, and T. Again: SHIFT, ALT, and T.</div>
+    </div>
+    <form id="submit_quiz_form" action="#">
+      <div id="questions">
+        <div class="display_question" id="question_1">
+          <div class="header"><span class="name question_name" role="heading" aria-level="2">Question 1</span><span class="points">1 pts</span></div>
+          <div id="question_1_question_text" class="question_text user_content">
+            If a function <span class="MathJax_Preview"></span><span class="MathJax_SVG" aria-hidden="true"><span>f : ℝ → ℝ</span></span><script type="math/tex">f:\mathbb{R}\to\mathbb{R}</script>
+            is injective, then <span class="MathJax_Preview"></span><span class="MathJax_SVG" aria-hidden="true"><span>f<sup>−1</sup>(x) = 1 / f(x)</span></span><script type="math/tex">f^{-1}(x)=\dfrac{1}{f(x)}</script>
+            is continuous for all <span class="MathJax_Preview"></span><span class="MathJax_SVG" aria-hidden="true"><span>x ∈ ℝ</span></span><script type="math/tex">x\in\mathbb{R}</script>.
+          </div>
+          <fieldset class="question_inputs">
+            <legend class="screenreader-only">Group of answer choices</legend>
+            <div class="answer"><label class="answer_row"><span class="answer_input"><input type="radio" name="question_1" value="true"></span><div class="answer_label">True</div></label></div>
+            <div class="answer"><label class="answer_row"><span class="answer_input"><input type="radio" name="question_1" value="false"></span><div class="answer_label">False</div></label></div>
+          </fieldset>
+          <div class="flag-question-container"><a class="flag_question" role="checkbox" href="#"><span class="screenreader-only">Flag question: Question 1</span><i class="flag_icon" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="display_question" id="question_2">
+          <div class="header"><span class="name question_name" role="heading" aria-level="2">Question 2</span><span class="points">1 pts</span></div>
+          <div id="question_2_question_text" class="question_text user_content">Every continuous function is differentiable.</div>
+          <fieldset class="question_inputs">
+            <legend class="screenreader-only">Group of answer choices</legend>
+            <div class="answer"><label class="answer_row"><span class="answer_input"><input type="radio" name="question_2" value="true"></span><div class="answer_label">True</div></label></div>
+            <div class="answer"><label class="answer_row"><span class="answer_input"><input type="radio" name="question_2" value="false"></span><div class="answer_label">False</div></label></div>
+          </fieldset>
+          <div class="flag-question-container"><a class="flag_question" role="checkbox" href="#"><span class="screenreader-only">Flag question: Question 2</span><i class="flag_icon" aria-hidden="true"></i></a></div>
+        </div>
+      </div>
+      <div class="form-action"><button id="submit_quiz_button" class="btn submit_button quiz_submit" type="submit">Submit Quiz</button><button class="submit_quiz_button btn" type="button">Ok, fine</button></div>
+    </form>
+  </div>
+</div>
+
+<aside id="right-side" role="complementary">
+  <h3>Questions</h3>
+  <ul id="question_list">
+    <li id="list_question_1"><a href="#question_1" class="current"><span class="icon-check">✓</span><span class="screenreader-only">Answered</span><span>Question 1</span></a></li>
+    <li id="list_question_2"><a href="#question_2"><span class="icon-check">✓</span><span class="screenreader-only">Answered</span><span>Question 2</span></a></li>
+  </ul>
+  <div class="time-info">
+    <span class="time_header">Time Running:</span>
+    <a href="#" class="btn hide_time_link">Hide Time</a>
+    <div class="attempt_due">Attempt due: Dec 15 at 6:20pm</div>
+    <div class="time_running">1 Hour, 27 Minutes, 4 Seconds</div>
+  </div>
+</aside>
+</body>
+</html>
+

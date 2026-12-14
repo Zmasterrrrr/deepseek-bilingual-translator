@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mailbox — Zimbra-like fixture</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; color:#172033; background:#f3f5f8; font-family:"Segoe UI","Microsoft YaHei UI",Arial,sans-serif; }
+  button { font:inherit; cursor:pointer; }
+  .mail-header { display:flex; align-items:center; justify-content:space-between; height:58px; padding:0 24px; background:#143a5d; color:#fff; box-shadow:0 2px 8px rgba(15,30,60,.18); }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand .logo { display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:8px; background:#f2b84b; color:#16314e; font-weight:700; font-size:15px; }
+  .mail-header h1 { margin:0; font-size:17px; font-weight:600; letter-spacing:.01em; }
+  .compose { border:1px solid rgba(255,255,255,.3); border-radius:6px; padding:7px 13px; background:#2e6ca6; color:#fff; font-size:12.5px; }
+  .mail-layout { display:grid; grid-template-columns:190px minmax(0,1fr); min-height:calc(100vh - 58px); }
+  .folders { padding:22px 12px; background:#fff; border-right:1px solid #dce3ec; }
+  .folders nav { display:flex; flex-direction:column; }
+  .folders a { display:block; padding:9px 12px; border-radius:6px; color:#31445e; text-decoration:none; font-size:13px; line-height:1.5; }
+  .folders a.active { background:#e8f2fb; color:#0d64a4; font-weight:600; }
+  .reader { padding:22px 28px 40px; max-width:1120px; }
+  .subject { margin:0 0 12px; color:#1d2e45; font-size:23px; font-weight:600; letter-spacing:-.015em; line-height:1.35; }
+  .sender { margin:0 0 14px; color:#748198; font-size:12.5px; line-height:1.6; }
+  .iframe-wrap { overflow:hidden; border:1px solid #d5dde8; border-radius:8px; background:#fff; box-shadow:0 4px 14px rgba(25,48,80,.05); }
+  #mail_body { display:block; width:100%; height:330px; border:0; background:#fff; }
+  .reply-bar { display:flex; gap:9px; margin-top:16px; }
+  .reply-bar button { min-width:82px; height:34px; padding:0 16px; border:1px solid #c8d3e2; border-radius:6px; background:#fff; color:#2c4565; font-size:12.5px; }
+  .reply-bar button:hover { background:#f5f9ff; border-color:#9ab5dd; }
+</style>
+</head>
+<body>
+<header class="mail-header">
+  <div class="brand"><span class="logo" aria-hidden="true">邮</span><h1>Mailbox</h1></div>
+  <button class="compose" type="button">Compose</button>
+</header>
+<div class="mail-layout">
+  <aside class="folders">
+    <nav aria-label="Mail folders"><a href="#inbox" class="active">Inbox</a><a href="#sent">Sent</a><a href="#drafts">Drafts</a></nav>
+  </aside>
+  <main class="reader">
+    <h2 class="subject" id="subject">Final Symposium Slides Submission: Intro to Engineering</h2>
+    <p class="sender"><span>From:</span> "Intro to Engineering" &lt;canvas@sjtu.edu.cn&gt;</p>
+    <div class="iframe-wrap"><iframe id="mail_body" title="Email content"></iframe></div>
+    <div class="reply-bar"><button type="button">Reply</button><button type="button">Forward</button></div>
+  </main>
+</div>
+<script>
+  function writeMail(contentHtml) {
+    const frame = document.getElementById('mail_body');
+    const doc = frame.contentDocument;
+    doc.open();
+    doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{margin:20px 24px;color:#243247;font:17px/1.75 Georgia,"Times New Roman",serif}p{margin:0 0 15px}.signature{color:#52667f}</style></head><body><div class="email-body">' + contentHtml + '</div></body></html>');
+    doc.close();
+  }
+  const firstEmail = '<p>Hi everyone,</p><p>Please submit your group\'s final presentation slides for the Symposium through the assignment page by 10:00 AM on Saturday, December 12.</p><p>Please make sure to upload the final version that will be used for your Symposium presentation.</p><p class="signature">Best regards,<br>ENGR1000J Section 3 Teaching Team</p>';
+  window.writeMail = writeMail;
+  window.__secondEmail = '<p>Reminder: the peer review form is due on Friday evening.</p><p class="signature">Best regards,<br>ENGR1000J Teaching Team</p>';
+  writeMail(firstEmail);
+</script>
+</body>
+</html>
+
