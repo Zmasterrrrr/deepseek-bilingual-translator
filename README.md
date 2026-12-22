@@ -1,6 +1,6 @@
 # DeepSeek 双语译
 
-[![CI](https://github.com/Zmasterrrrr/deepseek-bilingual-translator/actions/workflows/ci.yml/badge.svg)](https://github.com/Zmasterrrrr/deepseek-bilingual-translator/actions/workflows/ci.yml)
+[![CI](https://github.com/Zmasterrrrr/deepseek-bilingual-translator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zmasterrrrr/deepseek-bilingual-translator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-0b7285.svg)](manifest.json)
 [![Edge](https://img.shields.io/badge/Edge-%E2%89%A5%20110-0078d7.svg)](https://www.microsoft.com/edge)
